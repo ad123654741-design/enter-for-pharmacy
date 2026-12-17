@@ -33,6 +33,18 @@
     <script>
         tailwind.config = {
             darkMode: 'class',
+        };
+        // 提早攔截 PWA 安裝提示事件，避免在 React 掛載前錯過
+        window.__deferredInstallPrompt = null;
+        window.addEventListener('beforeinstallprompt', function (e) {
+            e.preventDefault();
+            window.__deferredInstallPrompt = e;
+            window.dispatchEvent(new CustomEvent('pwa-install-ready'));
+        });
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('./sw.js').catch(function () {});
+            });
         }
     </script>
     
@@ -192,12 +204,15 @@
             Edit3: (props) => <IconBase {...props}><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></IconBase>,
             Filter: (props) => <IconBase {...props}><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></IconBase>,
             SortAsc: (props) => <IconBase {...props}><path d="M11 16h10"/><path d="M11 20h10"/><path d="M11 12h10"/><path d="M11 8h10"/><path d="M3 8l4-4 4 4"/><path d="M7 4v16"/></IconBase>,
-            LogOut: (props) => <IconBase {...props}><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></IconBase>
+            LogOut: (props) => <IconBase {...props}><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></IconBase>,
+            Clock: (props) => <IconBase {...props}><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></IconBase>,
+            Smartphone: (props) => <IconBase {...props}><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></IconBase>,
+            Download: (props) => <IconBase {...props}><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></IconBase>
         };
 
         const { 
             Search, Pill, Calculator, BookOpen, Activity, ExternalLink, Github, Menu, X, 
-            FlaskConical, HeartPulse, User, Info, Link, Lock, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, ArrowUp, Flame, History, Sparkles, Star, StarFilled, Sun, Moon, MessageSquare, Send, CheckCircle, ChevronDown, ChevronUp, Settings, BarChart, Key, Plus, Trash2, Edit3, Filter, SortAsc, LogOut
+            FlaskConical, HeartPulse, User, Info, Link, Lock, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, ArrowUp, Flame, History, Sparkles, Star, StarFilled, Sun, Moon, MessageSquare, Send, CheckCircle, ChevronDown, ChevronUp, Settings, BarChart, Key, Plus, Trash2, Edit3, Filter, SortAsc, LogOut, Clock, Smartphone, Download
         } = Icons;
 
         // ==========================================
@@ -1147,6 +1162,74 @@
                 return saved ? JSON.parse(saved) : [];
             });
 
+            const [recentToolIds, setRecentToolIds] = useState(() => {
+                try {
+                    const saved = localStorage.getItem('pharma_tools_recent');
+                    const parsed = saved ? JSON.parse(saved) : [];
+                    return Array.isArray(parsed) ? parsed.slice(0, 3) : [];
+                } catch {
+                    return [];
+                }
+            });
+
+            const [deferredInstallPrompt, setDeferredInstallPrompt] = useState(() => window.__deferredInstallPrompt || null);
+            const [isAppInstalled, setIsAppInstalled] = useState(() => {
+                return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+            });
+            const [showInstallGuide, setShowInstallGuide] = useState(false);
+
+            const devicePlatform = useMemo(() => {
+                const ua = navigator.userAgent || '';
+                const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+                const isAndroid = /Android/i.test(ua);
+                const isLine = /Line\//i.test(ua);
+                return { isIOS, isAndroid, isLine };
+            }, []);
+
+            useEffect(() => {
+                const syncPrompt = () => {
+                    if (window.__deferredInstallPrompt) {
+                        setDeferredInstallPrompt(window.__deferredInstallPrompt);
+                    }
+                };
+                const handleInstalled = () => {
+                    setIsAppInstalled(true);
+                    setDeferredInstallPrompt(null);
+                    window.__deferredInstallPrompt = null;
+                    setShowInstallGuide(false);
+                };
+                window.addEventListener('pwa-install-ready', syncPrompt);
+                window.addEventListener('appinstalled', handleInstalled);
+                syncPrompt();
+                return () => {
+                    window.removeEventListener('pwa-install-ready', syncPrompt);
+                    window.removeEventListener('appinstalled', handleInstalled);
+                };
+            }, []);
+
+            const handleInstallApp = async () => {
+                const promptEvent = deferredInstallPrompt || window.__deferredInstallPrompt;
+                if (promptEvent) {
+                    try {
+                        promptEvent.prompt();
+                        const choiceResult = await promptEvent.userChoice;
+                        if (choiceResult && choiceResult.outcome === 'accepted') {
+                            setIsAppInstalled(true);
+                            setShowInstallGuide(false);
+                        } else {
+                            setShowInstallGuide(true);
+                        }
+                    } catch {
+                        setShowInstallGuide(true);
+                    } finally {
+                        setDeferredInstallPrompt(null);
+                        window.__deferredInstallPrompt = null;
+                    }
+                } else {
+                    setShowInstallGuide(prev => !prev);
+                }
+            };
+
             const [isDarkMode, setIsDarkMode] = useState(() => {
                 const saved = localStorage.getItem('pharma_tools_theme');
                 if (saved) return saved === 'dark';
@@ -1216,6 +1299,23 @@
                 localStorage.setItem('pharma_tools_bookmarks', JSON.stringify(bookmarks));
             }, [bookmarks]);
 
+            useEffect(() => {
+                localStorage.setItem('pharma_tools_recent', JSON.stringify(recentToolIds));
+            }, [recentToolIds]);
+
+            const clearRecentTools = () => {
+                setRecentToolIds([]);
+                localStorage.removeItem('pharma_tools_recent');
+            };
+
+            const recentApps = useMemo(() => {
+                if (!recentToolIds.length || !appList.length) return [];
+                return recentToolIds
+                    .map(id => appList.find(app => app.id === id))
+                    .filter(app => app && (isAdmin || app.category !== 'admin'))
+                    .slice(0, 3);
+            }, [recentToolIds, appList, isAdmin]);
+
             const toggleBookmark = (id) => {
                 setBookmarks(prev => 
                     prev.includes(id) ? prev.filter(bId => bId !== id) : [...prev, id]
@@ -1265,6 +1365,9 @@
             }, [isAuthenticated]);
 
             const handleTrackClick = (appId, appTitle) => {
+                // 自動記錄最近開啟過的 3 個工具（最新開啟排在最前面）
+                setRecentToolIds(prev => [appId, ...prev.filter(id => id !== appId)].slice(0, 3));
+
                 const trackedKey = 'pharma_tools_tracked_clicks';
                 const trackedClicks = JSON.parse(sessionStorage.getItem(trackedKey) || '[]');
                 
@@ -1603,6 +1706,64 @@
                                 Pharmacy Tools 是一個專為藥師與醫療人員設計的臨床工具入口網站。整合了各種臨床計算與行政輔助工具，簡化繁瑣的日常作業，讓專業人員能將更多時間投入在病人照護上。
                             </p>
 
+                            {/* 加入手機主畫面 / 安裝應用程式區塊 */}
+                            <div className="bg-teal-50/70 dark:bg-teal-950/30 p-4 rounded-xl border border-teal-200/80 dark:border-teal-800/60">
+                                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                    <div className="flex items-start gap-3">
+                                        <div className="p-2 rounded-xl bg-teal-100 dark:bg-teal-900/60 text-teal-600 dark:text-teal-400 shrink-0 mt-0.5">
+                                            <Smartphone size={20} />
+                                        </div>
+                                        <div>
+                                            <h4 className="font-bold text-sm sm:text-base text-slate-800 dark:text-slate-100">加入手機主畫面</h4>
+                                            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">
+                                                建立專屬 App 圖示於桌面，臨床查詢一鍵即開。
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    {isAppInstalled ? (
+                                        <span className="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                                            <CheckCircle size={15} /> 已安裝至主畫面
+                                        </span>
+                                    ) : (
+                                        <button
+                                            type="button"
+                                            onClick={handleInstallApp}
+                                            className="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-teal-600 hover:bg-teal-700 text-white shadow-sm transition-colors"
+                                        >
+                                            <Download size={15} />
+                                            {deferredInstallPrompt ? '立即加入主畫面' : (showInstallGuide ? '收合操作步驟' : '加入主畫面')}
+                                        </button>
+                                    )}
+                                </div>
+
+                                {!isAppInstalled && showInstallGuide && (
+                                    <div className="mt-3.5 pt-3.5 border-t border-teal-200/70 dark:border-teal-800/60 text-xs text-slate-600 dark:text-slate-300 space-y-2.5 animate-[fadeIn_0.2s_ease-out]">
+                                        {devicePlatform.isLine && (
+                                            <p className="font-medium text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800/60 rounded-lg px-3 py-2">
+                                                提醒：偵測到您目前使用 LINE 內建瀏覽器，請先點選角落選單「以預設瀏覽器開啟（Safari / Chrome）」再加入主畫面。
+                                            </p>
+                                        )}
+                                        <div className="space-y-2 leading-relaxed">
+                                            <div className={`p-2.5 rounded-lg border ${devicePlatform.isIOS ? 'bg-white dark:bg-slate-800 border-teal-300 dark:border-teal-700' : 'bg-white/60 dark:bg-slate-900/40 border-slate-200/70 dark:border-slate-700/70'}`}>
+                                                <p className="font-bold text-slate-800 dark:text-slate-100 mb-1">📱 iPhone / iPad（Safari）</p>
+                                                <p>點選底部工具列的「分享」按鈕（方框向上箭頭）→ 往下滑選「加入主畫面」→ 點右上角「新增」。</p>
+                                            </div>
+                                            <div className={`p-2.5 rounded-lg border ${devicePlatform.isAndroid ? 'bg-white dark:bg-slate-800 border-teal-300 dark:border-teal-700' : 'bg-white/60 dark:bg-slate-900/40 border-slate-200/70 dark:border-slate-700/70'}`}>
+                                                <p className="font-bold text-slate-800 dark:text-slate-100 mb-1">🤖 Android（Chrome / Edge）</p>
+                                                <p>若曾滑掉底部安裝提示，隨時可點瀏覽器右上角「⋮」選單 → 選擇「安裝應用程式」或「加到主畫面」。</p>
+                                            </div>
+                                            {!devicePlatform.isIOS && !devicePlatform.isAndroid && (
+                                                <div className="p-2.5 rounded-lg border bg-white dark:bg-slate-800 border-teal-300 dark:border-teal-700">
+                                                    <p className="font-bold text-slate-800 dark:text-slate-100 mb-1">💻 電腦版（Chrome / Edge）</p>
+                                                    <p>點擊網址列右側的「安裝」圖示，或點右上角選單 →「安裝 Pharmacy Tools」。</p>
+                                                </div>
+                                            )}
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+
                             <div>
                                 <h4 className="font-bold text-slate-800 dark:text-slate-100 mb-2 flex items-center gap-2">
                                     <Info size={18} className="text-amber-500"/> 免責聲明
@@ -1909,6 +2070,53 @@
 
                             {/* 右側主工具清單區 */}
                             <div className="flex-1 min-w-0 w-full">
+                                {/* 最近開啟過的 3 個工具快速啟動列 */}
+                                {!isAppsLoading && activeCategory === 'all' && debouncedSearchTerm.trim() === "" && recentApps.length > 0 && (
+                                    <section className="mb-5 animate-[fadeIn_0.25s_ease-out]" aria-label="最近開啟的工具">
+                                        <div className="flex items-center justify-between gap-2 mb-2 px-0.5">
+                                            <div className="flex items-center gap-1.5 text-xs font-bold text-slate-500 dark:text-slate-400">
+                                                <Clock size={14} className="text-teal-600 dark:text-teal-400" />
+                                                <span>最近開啟</span>
+                                            </div>
+                                            <button
+                                                type="button"
+                                                onClick={clearRecentTools}
+                                                className="text-[11px] font-medium text-slate-400 hover:text-rose-500 dark:hover:text-rose-400 transition-colors px-1.5 py-0.5 rounded"
+                                            >
+                                                清除紀錄
+                                            </button>
+                                        </div>
+                                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                            {recentApps.map(app => {
+                                                const catName = dynamicCategories.find(c => c.id === app.category)?.name || '工具';
+                                                return (
+                                                    <a
+                                                        key={`recent-${app.id}`}
+                                                        href={app.url}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        onClick={() => handleTrackClick(app.id, app.title)}
+                                                        className="group flex items-center gap-2.5 p-2.5 sm:p-3 rounded-xl bg-white/90 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 hover:border-teal-400 dark:hover:border-teal-500 shadow-sm hover:shadow-md transition-all min-w-0"
+                                                    >
+                                                        <div className={`p-2 rounded-lg ${app.color} shrink-0`}>
+                                                            <Pill size={16} />
+                                                        </div>
+                                                        <div className="min-w-0 flex-1">
+                                                            <div className="text-sm font-bold text-slate-800 dark:text-slate-100 group-hover:text-teal-700 dark:group-hover:text-teal-400 truncate transition-colors">
+                                                                {app.title}
+                                                            </div>
+                                                            <div className="text-[11px] text-slate-400 dark:text-slate-500 truncate">
+                                                                {catName}
+                                                            </div>
+                                                        </div>
+                                                        <ExternalLink size={14} className="text-slate-300 dark:text-slate-600 group-hover:text-teal-500 shrink-0 transition-colors" />
+                                                    </a>
+                                                );
+                                            })}
+                                        </div>
+                                    </section>
+                                )}
+
                                 {/* 精簡狀態列：目前檢視的分類與篩選數量 */}
                                 <div className="flex flex-wrap items-center justify-between gap-2 mb-4 px-0.5">
                                     <div className="flex items-center gap-2">
