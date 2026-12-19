@@ -164,6 +164,20 @@
             50% { transform: translateY(-9px) scale(0.94, 1.07); }
             82% { transform: translateY(0px) scale(1.07, 0.93); }
         }
+        @keyframes capooSmash {
+            0%, 100% { transform: translateY(0px) rotate(-2.5deg); }
+            25% { transform: translateY(-2px) rotate(2.5deg); }
+            50% { transform: translateY(1px) rotate(-2deg); }
+            75% { transform: translateY(-2px) rotate(2deg); }
+        }
+        @keyframes dogdogSleep {
+            0%, 100% { transform: scale(1, 1) translateY(0px); }
+            50% { transform: scale(1.03, 0.96) translateY(1px); }
+        }
+        @keyframes capooSing {
+            0%, 100% { transform: translateY(0px) rotate(-3deg); }
+            50% { transform: translateY(-4px) rotate(3deg); }
+        }
         @keyframes mascotShadowPulse {
             0%, 100% { transform: scaleX(1); opacity: 0.28; }
             25%, 75% { transform: scaleX(0.76); opacity: 0.16; }
@@ -200,6 +214,24 @@
         .mascot-mushroom {
             animation: mushroomHop 0.72s cubic-bezier(0.35, 0.05, 0.35, 1) infinite;
             transform-origin: 50% 94%;
+        }
+        .mascot-capoo-smash {
+            animation: capooSmash 0.28s ease-in-out infinite;
+            transform-origin: 50% 85%;
+        }
+        .mascot-dogdog {
+            animation: dogdogSleep 1.6s ease-in-out infinite;
+            transform-origin: 50% 95%;
+        }
+        .mascot-capoo-sing {
+            animation: capooSing 0.6s ease-in-out infinite;
+            transform-origin: 50% 90%;
+        }
+        .mascot-frame-slow-a {
+            animation: mascotFrameA 1.4s steps(1, end) infinite;
+        }
+        .mascot-frame-slow-b {
+            animation: mascotFrameB 1.4s steps(1, end) infinite;
         }
         .mascot-shadow {
             animation: mascotShadowPulse 0.56s ease-in-out infinite;
@@ -376,8 +408,16 @@
                 ];
                 return {
                     id: 'agumon',
+                    dexNo: 'No.01',
                     name: '亞古獸',
                     caption: '原地等下班的亞古獸',
+                    group: 'classic',
+                    series: '數碼系 • 踏步型',
+                    skill: '雙格踏步搖尾巴',
+                    bio: '永遠在原地左右踏步等太一下班的熱血小恐龍，雖然肚子一直咕嚕叫，但載入資料時從不偷懶。',
+                    stats: { energy: 78, slack: 45, cute: 96 },
+                    stageAura: 'from-amber-100/80 via-yellow-50/40 to-transparent dark:from-amber-900/30 dark:via-slate-900/20 dark:to-transparent',
+                    badgeClass: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-900/35 dark:text-amber-300 dark:border-amber-800/70',
                     dotClass: 'bg-amber-400',
                     width: 16,
                     height: 15,
@@ -442,8 +482,16 @@
                 ];
                 return {
                     id: 'pikachu',
+                    dexNo: 'No.02',
                     name: '皮卡丘',
                     caption: '畫壞掉的皮卡丘',
+                    group: 'classic',
+                    series: '電氣系 • 復古胖型',
+                    skill: '十萬伏特胖彈跳',
+                    bio: '初代復古圓滾滾體型加上微妙的靈魂畫風，雖然看起來像剛從拼豆板逃出來，但萌度依然破表。',
+                    stats: { energy: 85, slack: 50, cute: 94 },
+                    stageAura: 'from-yellow-100/85 via-amber-50/40 to-transparent dark:from-yellow-900/25 dark:via-slate-900/20 dark:to-transparent',
+                    badgeClass: 'bg-yellow-50 text-yellow-700 border-yellow-200 dark:bg-yellow-900/35 dark:text-yellow-300 dark:border-yellow-800/70',
                     dotClass: 'bg-yellow-400',
                     width: 22,
                     height: 20,
@@ -512,8 +560,16 @@
                 ];
                 return {
                     id: 'megaman',
+                    dexNo: 'No.03',
                     name: '洛克人',
                     caption: '趕上班的洛克人',
+                    group: 'classic',
+                    series: '科技系 • 衝刺型',
+                    skill: '8-bit 光速打卡衝刺',
+                    bio: '距離刷卡遲到只剩 30 秒時的藥師真實寫照！以每秒 60 幀的衝刺速度幫您把雲端工具抓回來。',
+                    stats: { energy: 100, slack: 10, cute: 88 },
+                    stageAura: 'from-sky-100/85 via-blue-50/40 to-transparent dark:from-sky-900/30 dark:via-slate-900/20 dark:to-transparent',
+                    badgeClass: 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-900/35 dark:text-sky-300 dark:border-sky-800/70',
                     dotClass: 'bg-sky-400',
                     width: 24,
                     height: 22,
@@ -578,8 +634,16 @@
                 ];
                 return {
                     id: 'mushroom',
+                    dexNo: 'No.04',
                     name: '菇菇寶貝',
                     caption: '怕被新手打的菇菇寶貝',
+                    group: 'classic',
+                    series: '菇菇系 • Q彈型',
+                    skill: '弓箭手村彈跳逃生',
+                    bio: '從弓箭手村一路蹦蹦跳跳逃到藥局來的可愛香菇，最怕遇到拿著木棍的新手，只好用盡全力彈跳。',
+                    stats: { energy: 72, slack: 60, cute: 98 },
+                    stageAura: 'from-orange-100/85 via-amber-50/40 to-transparent dark:from-orange-900/30 dark:via-slate-900/20 dark:to-transparent',
+                    badgeClass: 'bg-orange-50 text-orange-700 border-orange-200 dark:bg-orange-900/35 dark:text-orange-300 dark:border-orange-800/70',
                     dotClass: 'bg-orange-400',
                     width: 22,
                     height: 20,
@@ -591,6 +655,266 @@
                     shadowClass: 'mascot-shadow-hop',
                     glowClass: 'dark:drop-shadow-[0_0_8px_rgba(249,115,22,0.3)]',
                     trackColor: 'rgba(249, 115, 22, 0.45)',
+                    tileGrid: false
+                };
+            })(),
+
+            // 5. 咖波（敲鍵盤崩潰版：依原圖 32x24 精細像素還原）
+            (() => {
+                const palette = {
+                    K: '#1e293b',
+                    B: '#56ccf2',
+                    D: '#2ba8d4',
+                    P: '#f47b7b',
+                    R: '#e05a5a',
+                    W: '#ffffff',
+                    T: '#b58b67',
+                    G: '#cbd5e1',
+                    S: '#64748b',
+                    Y: '#fde047'
+                };
+                const frame1 = [
+                    '..............KKK...............',
+                    '.............KBBBK..............',
+                    '............KBBBBBK......Y......',
+                    '........K..KBBKKKKKKKK....Y.....',
+                    '........K.KKBBBBBBBBBBBKKBBBK...',
+                    '..........KKBBBBBBBBBBBBBKBBBK..',
+                    '.........KKBBKBBBBBBBBBBBKKBBK..',
+                    '........KWWWKBBKKKKKBBKBBWWKBBK.',
+                    '.....K..KKWWKBBPPPPPPKKBBWWKBBK.',
+                    '....KBKKBBBBBBKPPPPPPPPBBKKKKDK.',
+                    '....KBKKBBBBBKPPKPPPPPPKBBKBBBK.',
+                    '...KBBBKBBBBKPPKPPPPPPKBKKBBBBK.',
+                    '..KKKKBKBBBBKPPKPPKPPPKBBKBBBDK.',
+                    '..K.KBKBBBBKPPPPPPKKKKBBKBBBBBK.',
+                    '..K.KBBKBBBBKPPPPWWKKBKKKBBBBBK.',
+                    '.....KBBKBBBBKKKKKBKKBKKKBBBBBK.',
+                    '.KKKKKBKKKBBBBWWWWWKKKBKKBBBBBK.',
+                    'TTTTTTKKKKKKKKKKKKKKKKKKKBBKKKKK',
+                    'TTWTTTKKWWKWWKWWKWWKKTTKKBKKTTTT',
+                    'TTKKTTKKGGKGGKGGKGGKKTTKWGWKTTTT',
+                    'TTTTTTKKWWKWWKWWKWWKKTTKGGGKTTTT',
+                    'TTTTTTKKKKKKKKKKKKKKTTTKKKKTTTTT',
+                    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+                    'KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK'
+                ];
+                const frame2 = [
+                    '.............KKK................',
+                    '......Y.....KBBBK...............',
+                    '.....Y.....KBBBBBK..............',
+                    '..........KBBKKKKKKKK.....Y.....',
+                    '.........KKBBBBBBBBBBBKKBBK.Y...',
+                    '.........KKBBBBBBBBBBBBBKBBBK...',
+                    '........KKBBKBBBBBBBBBBBKKBBK...',
+                    '.......KWWWKBBKKKKKBBKBBWWKBBK..',
+                    '.......KKWWKBBPPPPPPKKBBWWKBBK..',
+                    '....K..KBBBBBBKPPPPPPPPBBKKKKDK.',
+                    '...KBKKKBBBBBKPPPPKPPPPKBBKBBBK.',
+                    '...KBKKKBBBBKPPPPKPPPPKBKKBBBBK.',
+                    '...KBBBKBBBBKPPKPPKPPPKBBKBBBDK.',
+                    '....KBBKBBBKPPPPPPKKKKBBKBBBBBK.',
+                    '..W.KBBKBBBBKPPPPWWKKBKKKBBBBBK.',
+                    '..K..KBBKBBBBKKKKKBKKBKKKBBBBBK.',
+                    '.KKKKKBKKKBBBBWWWWWKKKBKKBBBBBK.',
+                    'TTTTTTKKKKKKKKKKKKKKKKKKKBBKKKKK',
+                    'TTTTTTKKGGKGGKGGKGGKKTTKKBKKTTTT',
+                    'TTWTTTKKWWKWWKWWKWWKKTTKWGWKTTTT',
+                    'TTKKTTKKGGKGGKGGKGGKKTTKGGGKTTTT',
+                    'TTTTTTKKKKKKKKKKKKKKTTTKKKKTTTTT',
+                    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+                    'KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK'
+                ];
+                return {
+                    id: 'capoo-smash',
+                    dexNo: 'No.05',
+                    name: '咖波（敲鍵盤）',
+                    caption: '智商逐漸歸零的咖波',
+                    group: 'capoo',
+                    series: '貓貓蟲系 • 崩潰型',
+                    skill: '雙手亂敲鍵盤吐舌頭',
+                    bio: '連值八小時遇到一堆疑難處方與臨時報表時的精神化身，一邊狂敲鍵盤一邊大腦當機中。',
+                    stats: { energy: 65, slack: 35, cute: 100 },
+                    stageAura: 'from-cyan-100/85 via-sky-50/40 to-transparent dark:from-cyan-900/30 dark:via-slate-900/20 dark:to-transparent',
+                    badgeClass: 'bg-cyan-50 text-cyan-700 border-cyan-200 dark:bg-cyan-900/35 dark:text-cyan-300 dark:border-cyan-800/70',
+                    dotClass: 'bg-cyan-400',
+                    width: 32,
+                    height: 24,
+                    rects1: parseSpriteRects(frame1, palette),
+                    rects2: parseSpriteRects(frame2, palette),
+                    animClass: 'mascot-capoo-smash',
+                    frameAClass: 'mascot-frame-fast-a',
+                    frameBClass: 'mascot-frame-fast-b',
+                    shadowClass: 'mascot-shadow',
+                    glowClass: 'dark:drop-shadow-[0_0_8px_rgba(86,204,242,0.3)]',
+                    trackColor: 'rgba(86, 204, 242, 0.5)',
+                    tileGrid: false
+                };
+            })(),
+
+            // 6. 狗狗（趴睡 Zzz 版：依原圖 32x20 精細像素還原）
+            (() => {
+                const palette = {
+                    K: '#1e293b',
+                    Y: '#f6dd90',
+                    S: '#e6c567',
+                    N: '#475569',
+                    Z: '#475569'
+                };
+                const frame1 = [
+                    '........................ZZZ.....',
+                    '.........................Z......',
+                    '........................ZZZ.....',
+                    '...........KKKKKKKKK..ZZ........',
+                    '........KKKYYYYYYYYYKKKZ........',
+                    '......KKYYYYYYYYYYYYYYYKKK......',
+                    '....KKYYYYYYYYYYYYYYYYYYYYKK....',
+                    '..KKKYYYYYYYYYYYYYYYYYYYYYYYK...',
+                    '.KYYKYYYYYYYYYYYYYYYYYYYYYYYYK..',
+                    '.KYKYYYYYYYYYYYYYYYYYYYYYYKKKKK.',
+                    'KYYKYYYYYYYYYYYYYYYYYYYYKKNNKKYK',
+                    'KYYKYYYYYYYYYKYYKYYYYYYKKKKKKKKK',
+                    'KYYKYYYYYYYYYKYYKYYKKYYKKKKKKKKK',
+                    '.KKKYYYYYYYYYKYYKYYYYYYYKKKKKKYK',
+                    '..KKYYYYYYYYYKYYKYYYYYYYYKKKKYYK',
+                    '....KYYYYYYYYYKKYYYYYYYYYYYKYSSK',
+                    '.....KYYYYYYYYSYYYYYKYYYYYYKYKKK',
+                    '......KYYYYYYKKKKKYYKKYYYYKKKKK.',
+                    '.......KKKKKK....KKKKKKKKKK.....',
+                    '................................'
+                ];
+                const frame2 = [
+                    '.........................ZZZ....',
+                    '..........................Z.....',
+                    '...........KKKKKKKKK.....ZZZ....',
+                    '........KKKYYYYYYYYYKKK.........',
+                    '......KKYYYYYYYYYYYYYYYKKK.ZZ...',
+                    '....KKYYYYYYYYYYYYYYYYYYYYKKZ...',
+                    '...KYYYYYYYYYYYYYYYYYYYYYYYYK...',
+                    '..KKYYYYYYYYYYYYYYYYYYYYYYYYYK..',
+                    '.KYYKYYYYYYYYYYYYYYYYYYYYYYYYK..',
+                    '.KYKYYYYYYYYYYYYYYYYYYYYYYKKKKK.',
+                    'KYYKYYYYYYYYYYYYYYYYYYYYKKNNKKYK',
+                    'KYYKYYYYYYYYYKYYKYYYYYYKKKKKKKKK',
+                    'KYYKYYYYYYYYYKYYKYYKKYYKKKKKKKKK',
+                    '.KKKYYYYYYYYYKYYKYYYYYYYKKKKKKYK',
+                    '..KKYYYYYYYYYKYYKYYYYYYYYKKKKYYK',
+                    '....KYYYYYYYYYKKYYYYYYYYYYYKYSSK',
+                    '.....KYYYYYYYYSYYYYYKYYYYYYKYKKK',
+                    '......KYYYYYYKKKKKYYKKYYYYKKKKK.',
+                    '.......KKKKKK....KKKKKKKKKK.....',
+                    '................................'
+                ];
+                return {
+                    id: 'dogdog',
+                    dexNo: 'No.06',
+                    name: '狗狗',
+                    caption: '睡到忘記打卡的狗狗',
+                    group: 'capoo',
+                    series: '犬系 • 睡眠型',
+                    skill: '奶油吐司原地趴睡',
+                    bio: '咖波最可靠的大暖男夥伴，但午休一旦趴下來就瞬間融化成奶油麵包，連鬧鐘都叫不醒。',
+                    stats: { energy: 15, slack: 100, cute: 100 },
+                    stageAura: 'from-amber-100/80 via-yellow-50/40 to-transparent dark:from-amber-900/25 dark:via-slate-900/20 dark:to-transparent',
+                    badgeClass: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-900/35 dark:text-amber-300 dark:border-amber-800/70',
+                    dotClass: 'bg-amber-300',
+                    width: 32,
+                    height: 20,
+                    rects1: parseSpriteRects(frame1, palette),
+                    rects2: parseSpriteRects(frame2, palette),
+                    animClass: 'mascot-dogdog',
+                    frameAClass: 'mascot-frame-slow-a',
+                    frameBClass: 'mascot-frame-slow-b',
+                    shadowClass: 'mascot-shadow',
+                    glowClass: 'dark:drop-shadow-[0_0_8px_rgba(246,221,144,0.28)]',
+                    trackColor: 'rgba(234, 179, 8, 0.35)',
+                    tileGrid: false
+                };
+            })(),
+
+            // 7. 咖波（開心哼歌散步版 ♪：依原圖 32x23 精細像素還原）
+            (() => {
+                const palette = {
+                    K: '#1e293b',
+                    B: '#56ccf2',
+                    D: '#2ba8d4',
+                    P: '#f47b7b',
+                    W: '#ffffff',
+                    M: '#f59e0b'
+                };
+                const frame1 = [
+                    '................................',
+                    '..............KKKK..............',
+                    '..MMMM.......KBBBBK....KKKK.....',
+                    '..M..M..MM..KBBBBBBK..KBBBBK....',
+                    '..M..M.M..MKBBBBBBBBKKBBBBBBK...',
+                    '.MM..M.....KBBBBBBBBBBBBBBBBK...',
+                    '.MM.MM....KBBBBBBBBBBBBBBBBBK...',
+                    '....MM...KBBBBBBBBBBBBBBBBBBKKKK',
+                    '........KBBBBBBBBBBBBBBBBBBDDDBK',
+                    '.......KBBBBBBBBBBBBBBBBBBBDDDBK',
+                    '.......KBBKKBBBBBBBBBBKKBBBBBBBK',
+                    '......KBBBBBBBKBBKBBBBBBBBBBBBBK',
+                    '......KBBBBBBKPKPKBBBBBBBBBBBBBK',
+                    '......KBBBBBBKPPPKBBBBBBBBBBBBBK',
+                    '......KBBBBBBKPPPKBBBBBBBBBBBBBK',
+                    '.......KBBBBBBKPPKBBBBBBBBBBBBBK',
+                    '.......KBBBBBBBKKBBBBBBBBBBBBBBK',
+                    '........KBBBBBBBBBBBBBBBBBBBBBK.',
+                    '.........KBBBBBBBBBBBBBBBBBBBBK.',
+                    '..........KKWWWWKBBBBBBBBBBBBK..',
+                    '...........KKBBK.KBBK..KBBK.KK..',
+                    '............KKK...KKK...KKK.....',
+                    '................................'
+                ];
+                const frame2 = [
+                    '..MMMM..........................',
+                    '..M..M........KKKK..............',
+                    '..M..M..MM...KBBBBK....KKKK.....',
+                    '.MM..M.M..M.KBBBBBBK..KBBBBK....',
+                    '.MM.MM.....KBBBBBBBBKKBBBBBBK...',
+                    '....MM....KBBBBBBBBBBBBBBBBBK...',
+                    '.........KBBBBBBBBBBBBBBBBBBKKKK',
+                    '........KBBBBBBBBBBBBBBBBBBDDDBK',
+                    '.......KBBBBBBBBBBBBBBBBBBBDDDBK',
+                    '.......KBBKKBBBBBBBBBBKKBBBBBBBK',
+                    '......KBBBBBBBKBBKBBBBBBBBBBBBBK',
+                    '......KBBBBBBKPKPKBBBBBBBBBBBBBK',
+                    '......KBBBBBBKPPPKBBBBBBBBBBBBBK',
+                    '......KBBBBBBKPPPKBBBBBBBBBBBBBK',
+                    '.......KBBBBBBKPPKBBBBBBBBBBBBBK',
+                    '.......KBBBBBBBKKBBBBBBBBBBBBBBK',
+                    '........KBBBBBBBBBBBBBBBBBBBBBK.',
+                    '.........KBBBBBBBBBBBBBBBBBBBBK.',
+                    '..........KKWWWWKBBBBBBBBBBBBK..',
+                    '..........KBBK..KBBK..KBBK..KK..',
+                    '..........KKK....KKK...KKK......',
+                    '................................',
+                    '................................'
+                ];
+                return {
+                    id: 'capoo-sing',
+                    dexNo: 'No.07',
+                    name: '咖波（唱歌）',
+                    caption: '開心哼歌摸魚的咖波',
+                    group: 'capoo',
+                    series: '貓貓蟲系 • 摸魚型',
+                    skill: '六腳碎步哼歌療癒術',
+                    bio: '心情超好、準備吃肉肉的藍色貓貓蟲，一邊扭著六隻小腳腳一邊哼歌，看到牠煩惱直接少一半！',
+                    stats: { energy: 80, slack: 92, cute: 100 },
+                    stageAura: 'from-sky-100/85 via-cyan-50/40 to-transparent dark:from-sky-900/30 dark:via-slate-900/20 dark:to-transparent',
+                    badgeClass: 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-900/35 dark:text-sky-300 dark:border-sky-800/70',
+                    dotClass: 'bg-sky-400',
+                    width: 32,
+                    height: 23,
+                    rects1: parseSpriteRects(frame1, palette),
+                    rects2: parseSpriteRects(frame2, palette),
+                    animClass: 'mascot-capoo-sing',
+                    frameAClass: 'mascot-frame-a',
+                    frameBClass: 'mascot-frame-b',
+                    shadowClass: 'mascot-shadow',
+                    glowClass: 'dark:drop-shadow-[0_0_8px_rgba(86,204,242,0.3)]',
+                    trackColor: 'rgba(86, 204, 242, 0.5)',
                     tileGrid: false
                 };
             })()
@@ -677,7 +1001,7 @@
             return (
                 <div
                     onClick={handleCycleMascot}
-                    title={`${mascot.caption}（點擊可切換下一位夥伴）`}
+                    title={!forcedId ? `${mascot.caption}（點擊可切換下一位夥伴）` : mascot.caption}
                     className={`flex flex-col items-center justify-center pt-2 ${!forcedId ? 'cursor-pointer group' : ''} ${className}`}
                 >
                     <div className="relative flex flex-col items-center">
@@ -694,7 +1018,7 @@
                         ></div>
                     )}
                     {showCaption && mascot.caption && (
-                        <span className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100/90 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80 shadow-sm group-hover:border-teal-300 dark:group-hover:border-teal-600 transition-colors select-none">
+                        <span className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap bg-slate-100/90 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80 shadow-sm group-hover:border-teal-300 dark:group-hover:border-teal-600 transition-colors select-none">
                             <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${mascot.dotClass}`}></span>
                             <span>{mascot.caption}</span>
                         </span>
@@ -705,6 +1029,333 @@
 
         // 向下相容別名
         const AgumonLoader = PixelMascotLoader;
+
+        // ==========================================
+        // 可愛夥伴展示舞台 ＋ 遊戲風夥伴圖鑑書本 Modal
+        // ==========================================
+        const MascotDexModal = ({ isOpen, onClose }) => {
+            const [currentIndex, setCurrentIndex] = useState(0);
+            const [viewMode, setViewMode] = useState('stage'); // 'stage' | 'book'
+            const [bookFilter, setBookFilter] = useState('all'); // 'all' | 'classic' | 'capoo'
+
+            const total = PIXEL_MASCOTS.length;
+            const currentMascot = PIXEL_MASCOTS[currentIndex] || PIXEL_MASCOTS[0];
+
+            useEffect(() => {
+                if (!isOpen) return;
+                const handleKey = (e) => {
+                    if (viewMode !== 'stage') return;
+                    if (e.key === 'ArrowLeft') {
+                        e.preventDefault();
+                        setCurrentIndex(prev => (prev - 1 + total) % total);
+                    } else if (e.key === 'ArrowRight') {
+                        e.preventDefault();
+                        setCurrentIndex(prev => (prev + 1) % total);
+                    }
+                };
+                window.addEventListener('keydown', handleKey);
+                return () => window.removeEventListener('keydown', handleKey);
+            }, [isOpen, viewMode, total]);
+
+            const handlePrev = () => setCurrentIndex(prev => (prev - 1 + total) % total);
+            const handleNext = () => setCurrentIndex(prev => (prev + 1) % total);
+            const handleRandom = () => {
+                if (total <= 1) return;
+                let next = currentIndex;
+                while (next === currentIndex) {
+                    next = Math.floor(Math.random() * total);
+                }
+                setCurrentIndex(next);
+            };
+
+            const filteredBookMascots = useMemo(() => {
+                if (bookFilter === 'all') return PIXEL_MASCOTS;
+                return PIXEL_MASCOTS.filter(m => m.group === bookFilter);
+            }, [bookFilter]);
+
+            const statItems = [
+                { key: 'energy', label: '上班電力', value: currentMascot.stats?.energy ?? 80, barClass: 'from-teal-400 to-emerald-500' },
+                { key: 'slack',  label: '摸魚指數', value: currentMascot.stats?.slack ?? 50,  barClass: 'from-amber-400 to-orange-500' },
+                { key: 'cute',   label: '療癒程度', value: currentMascot.stats?.cute ?? 95,   barClass: 'from-pink-400 to-rose-500' }
+            ];
+
+            return (
+                <Modal
+                    isOpen={isOpen}
+                    onClose={onClose}
+                    maxWidthClass="max-w-3xl"
+                    title={
+                        <span className="flex items-center gap-2.5">
+                            <span className={`p-1.5 rounded-xl ${viewMode === 'book' ? 'bg-amber-50 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400' : 'bg-teal-50 dark:bg-teal-900/40 text-teal-600 dark:text-teal-400'}`}>
+                                {viewMode === 'book' ? <BookOpen size={18} /> : <Sparkles size={18} />}
+                            </span>
+                            <span>{viewMode === 'book' ? '可愛夥伴圖鑑冊' : '可愛夥伴'}</span>
+                            <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">
+                                {viewMode === 'book' ? `${total} / ${total}` : `${currentMascot.dexNo} / ${String(total).padStart(2, '0')}`}
+                            </span>
+                        </span>
+                    }
+                    headerRight={
+                        <button
+                            type="button"
+                            onClick={() => setViewMode(prev => prev === 'book' ? 'stage' : 'book')}
+                            className={`px-3 py-1.5 text-xs sm:text-sm rounded-xl transition-all flex items-center gap-1.5 font-semibold border shadow-sm whitespace-nowrap ${
+                                viewMode === 'book'
+                                    ? 'bg-teal-50 dark:bg-teal-900/35 text-teal-700 dark:text-teal-300 border-teal-200 dark:border-teal-800 hover:bg-teal-100 dark:hover:bg-teal-800/50'
+                                    : 'bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 border-amber-200/90 dark:border-amber-800/80 hover:bg-amber-100 dark:hover:bg-amber-800/40'
+                            }`}
+                            title={viewMode === 'book' ? '返回動態展示舞台' : '翻開遊戲風夥伴圖鑑，一次查看所有角色'}
+                        >
+                            {viewMode === 'book' ? <Sparkles size={15} /> : <BookOpen size={15} />}
+                            <span>{viewMode === 'book' ? '返回舞台' : '打開圖鑑'}</span>
+                        </button>
+                    }
+                >
+                    {viewMode === 'stage' ? (
+                        <div className="space-y-4 animate-[fadeIn_0.2s_ease-out]">
+                            {/* 遊戲風角色展示舞台 */}
+                            <div className={`relative rounded-2xl border border-slate-200/90 dark:border-slate-700/80 bg-gradient-to-b ${currentMascot.stageAura} bg-white/80 dark:bg-slate-900/60 overflow-hidden about-hero-grid`}>
+                                {/* 舞台頂部狀態列 */}
+                                <div className="flex items-center justify-between gap-2 px-4 pt-3.5 pb-1 relative z-10">
+                                    <div className="flex items-center gap-2 flex-wrap">
+                                        <span className="font-mono text-xs font-extrabold px-2.5 py-0.5 rounded-lg bg-slate-900 dark:bg-slate-700 text-white shadow-sm">
+                                            {currentMascot.dexNo}
+                                        </span>
+                                        <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-full border ${currentMascot.badgeClass}`}>
+                                            {currentMascot.series}
+                                        </span>
+                                    </div>
+                                    <div className="flex items-center gap-1.5">
+                                        <button
+                                            type="button"
+                                            onClick={handleRandom}
+                                            className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/90 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 border border-slate-200/90 dark:border-slate-700 hover:border-teal-400 hover:text-teal-700 dark:hover:text-teal-300 transition-colors inline-flex items-center gap-1 shadow-sm"
+                                            title="隨機抽一位夥伴"
+                                        >
+                                            <Sparkles size={13} className="text-amber-500" />
+                                            <span>隨機</span>
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={() => setViewMode('book')}
+                                            className="p-1.5 rounded-lg bg-amber-50/90 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70 hover:bg-amber-100 dark:hover:bg-amber-800/60 transition-colors shadow-sm"
+                                            title="打開夥伴圖鑑書本"
+                                            aria-label="打開夥伴圖鑑書本"
+                                        >
+                                            <BookOpen size={15} />
+                                        </button>
+                                    </div>
+                                </div>
+
+                                {/* 中央展示區 ＋ 左右切換箭頭 */}
+                                <div className="relative flex items-center justify-between px-2 sm:px-5 py-3.5 sm:py-4 min-h-[182px]">
+                                    <button
+                                        type="button"
+                                        onClick={handlePrev}
+                                        className="z-10 p-2.5 sm:p-3 rounded-full bg-white/90 dark:bg-slate-800/90 border border-slate-200/90 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-teal-600 dark:hover:text-teal-400 hover:border-teal-300 dark:hover:border-teal-600 hover:scale-105 active:scale-95 transition-all shadow-md"
+                                        title="上一位夥伴（鍵盤 ←）"
+                                        aria-label="上一位夥伴"
+                                    >
+                                        <ChevronLeft size={20} />
+                                    </button>
+
+                                    <div key={currentMascot.id} className="flex-1 flex flex-col items-center justify-center animate-[fadeIn_0.22s_ease-out] px-2">
+                                        <PixelMascotLoader size={108} forcedId={currentMascot.id} showCaption={true} />
+                                    </div>
+
+                                    <button
+                                        type="button"
+                                        onClick={handleNext}
+                                        className="z-10 p-2.5 sm:p-3 rounded-full bg-white/90 dark:bg-slate-800/90 border border-slate-200/90 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-teal-600 dark:hover:text-teal-400 hover:border-teal-300 dark:hover:border-teal-600 hover:scale-105 active:scale-95 transition-all shadow-md"
+                                        title="下一位夥伴（鍵盤 →）"
+                                        aria-label="下一位夥伴"
+                                    >
+                                        <ChevronRight size={20} />
+                                    </button>
+                                </div>
+
+                                {/* 底部縮圖快速切換列 */}
+                                <div className="px-3 pb-3 pt-1 flex items-center justify-center gap-1.5 overflow-x-auto no-scrollbar">
+                                    {PIXEL_MASCOTS.map((m, idx) => {
+                                        const isActive = idx === currentIndex;
+                                        return (
+                                            <button
+                                                key={m.id}
+                                                type="button"
+                                                onClick={() => setCurrentIndex(idx)}
+                                                className={`shrink-0 flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border transition-all ${
+                                                    isActive
+                                                        ? 'bg-white dark:bg-slate-800 border-teal-400 dark:border-teal-500 ring-2 ring-teal-500/20 shadow-sm scale-105'
+                                                        : 'bg-white/60 dark:bg-slate-800/50 border-slate-200/80 dark:border-slate-700/70 opacity-70 hover:opacity-100 hover:border-slate-300'
+                                                }`}
+                                                title={`${m.dexNo} ${m.name}`}
+                                            >
+                                                <PixelMascotLoader size={22} inline forcedId={m.id} />
+                                                <span className={`hidden sm:inline text-[11px] font-bold ${isActive ? 'text-teal-700 dark:text-teal-300' : 'text-slate-500 dark:text-slate-400'}`}>
+                                                    {m.dexNo}
+                                                </span>
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+
+                            {/* RPG 圖鑑檔案卡 */}
+                            <div className="rounded-2xl border border-slate-200/90 dark:border-slate-700/80 bg-slate-50/70 dark:bg-slate-800/60 p-3.5 sm:p-4 space-y-3">
+                                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-200/70 dark:border-slate-700/70">
+                                    <div>
+                                        <div className="flex items-center gap-2 flex-wrap">
+                                            <h4 className="text-lg font-extrabold text-slate-800 dark:text-slate-100">{currentMascot.name}</h4>
+                                            <span className="text-xs font-medium text-slate-400 dark:text-slate-500">「{currentMascot.caption}」</span>
+                                        </div>
+                                        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
+                                            {currentMascot.bio}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+                                    {/* 左：趣味數值條 */}
+                                    <div className="space-y-2.5">
+                                        {statItems.map(st => (
+                                            <div key={st.key} className="space-y-1">
+                                                <div className="flex items-center justify-between text-xs">
+                                                    <span className="font-semibold text-slate-600 dark:text-slate-300">{st.label}</span>
+                                                    <span className="font-mono font-bold text-slate-500 dark:text-slate-400">{st.value}</span>
+                                                </div>
+                                                <div className="h-2 rounded-full bg-slate-200/80 dark:bg-slate-700/80 overflow-hidden">
+                                                    <div
+                                                        className={`h-full rounded-full bg-gradient-to-r ${st.barClass} transition-all duration-500`}
+                                                        style={{ width: `${st.value}%` }}
+                                                    ></div>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+
+                                    {/* 右：技能與出沒資訊 */}
+                                    <div className="space-y-2 rounded-xl bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-700/70 p-3.5 text-xs">
+                                        <div className="flex items-center justify-between gap-2">
+                                            <span className="text-slate-400 dark:text-slate-500 font-medium">招牌技能</span>
+                                            <span className="font-bold text-slate-700 dark:text-slate-200">{currentMascot.skill}</span>
+                                        </div>
+                                        <div className="flex items-center justify-between gap-2">
+                                            <span className="text-slate-400 dark:text-slate-500 font-medium">出沒時機</span>
+                                            <span className="font-semibold text-teal-600 dark:text-teal-400">載入與儲存時隨機登場</span>
+                                        </div>
+                                        <div className="pt-2 mt-1 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                                            <span className="text-[11px] text-slate-400 dark:text-slate-500">支援鍵盤 ← / → 切換</span>
+                                            <button
+                                                type="button"
+                                                onClick={() => setViewMode('book')}
+                                                className="text-xs font-bold text-amber-600 dark:text-amber-400 hover:underline inline-flex items-center gap-1"
+                                            >
+                                                <BookOpen size={13} /> 翻開完整圖鑑 →
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    ) : (
+                        /* 遊戲風「夥伴圖鑑書本」總覽模式 */
+                        <div className="space-y-4 animate-[fadeIn_0.2s_ease-out]">
+                            {/* 圖鑑書本封面資訊列 */}
+                            <div className="rounded-2xl bg-gradient-to-r from-amber-50/90 via-orange-50/40 to-teal-50/50 dark:from-amber-950/35 dark:via-slate-800/90 dark:to-teal-950/30 border border-amber-200/80 dark:border-amber-800/50 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div className="flex items-center gap-3">
+                                    <div className="p-2.5 rounded-xl bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/70 shrink-0 shadow-sm">
+                                        <BookOpen size={20} />
+                                    </div>
+                                    <div>
+                                        <div className="flex items-center gap-2 flex-wrap">
+                                            <h4 className="font-extrabold text-sm sm:text-base text-slate-800 dark:text-slate-100">藥師工具庫・載入夥伴圖鑑</h4>
+                                            <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/70">
+                                                全收錄 {total} / {total}
+                                            </span>
+                                        </div>
+                                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                                            點擊任一圖鑑卡片，即可跳轉至舞台近距離欣賞動態與 RPG 檔案！
+                                        </p>
+                                    </div>
+                                </div>
+
+                                {/* 分類篩選 */}
+                                <div className="flex items-center gap-1.5 shrink-0">
+                                    {[
+                                        { id: 'all', label: `全部 (${total})` },
+                                        { id: 'classic', label: `經典電玩 (${PIXEL_MASCOTS.filter(m => m.group === 'classic').length})` },
+                                        { id: 'capoo', label: `咖波家族 (${PIXEL_MASCOTS.filter(m => m.group === 'capoo').length})` }
+                                    ].map(tab => (
+                                        <button
+                                            key={tab.id}
+                                            type="button"
+                                            onClick={() => setBookFilter(tab.id)}
+                                            className={`px-2.5 py-1 rounded-full text-xs font-semibold border transition-colors whitespace-nowrap ${
+                                                bookFilter === tab.id
+                                                    ? 'bg-slate-900 dark:bg-teal-600 text-white border-slate-900 dark:border-teal-600'
+                                                    : 'bg-white/90 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-amber-300'
+                                            }`}
+                                        >
+                                            {tab.label}
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+
+                            {/* 圖鑑書頁網格 */}
+                            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
+                                {filteredBookMascots.map(m => {
+                                    const origIdx = PIXEL_MASCOTS.findIndex(item => item.id === m.id);
+                                    const isSelected = origIdx === currentIndex;
+                                    return (
+                                        <button
+                                            key={m.id}
+                                            type="button"
+                                            onClick={() => {
+                                                setCurrentIndex(origIdx);
+                                                setViewMode('stage');
+                                            }}
+                                            className={`group text-left rounded-2xl border p-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg flex flex-col justify-between bg-white dark:bg-slate-800/85 ${
+                                                isSelected
+                                                    ? 'border-teal-400 dark:border-teal-500 ring-2 ring-teal-500/20'
+                                                    : 'border-slate-200/90 dark:border-slate-700/80 hover:border-amber-300 dark:hover:border-amber-600'
+                                            }`}
+                                        >
+                                            <div className="flex items-center justify-between gap-2 mb-2">
+                                                <span className="font-mono text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">
+                                                    {m.dexNo}
+                                                </span>
+                                                <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border truncate ${m.badgeClass}`}>
+                                                    {m.series.split('•')[0].trim()}
+                                                </span>
+                                            </div>
+
+                                            <div className={`my-1 py-4 rounded-xl bg-gradient-to-b ${m.stageAura} flex items-center justify-center min-h-[118px]`}>
+                                                <PixelMascotLoader size={74} forcedId={m.id} showCaption={false} />
+                                            </div>
+
+                                            <div className="mt-2.5 space-y-1">
+                                                <div className="flex items-center justify-between gap-1">
+                                                    <span className="font-extrabold text-sm text-slate-800 dark:text-slate-100 group-hover:text-teal-700 dark:group-hover:text-teal-400 transition-colors">
+                                                        {m.name}
+                                                    </span>
+                                                    <span className="text-[11px] font-semibold text-amber-500 opacity-0 group-hover:opacity-100 transition-opacity">
+                                                        詳情 →
+                                                    </span>
+                                                </div>
+                                                <p className="text-xs font-medium text-slate-500 dark:text-slate-400 truncate">
+                                                    {m.caption}
+                                                </p>
+                                            </div>
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                    )}
+                </Modal>
+            );
+        };
 
         // ==========================================
         // 資料設定區：外部連結（結構化設定，易於擴充與維護）
@@ -4023,6 +4674,7 @@ if (data.action === 'save_links') {
             const [showChangelog, setShowChangelog] = useState(false);
             const [showLinks, setShowLinks] = useState(false);
             const [showFeedback, setShowFeedback] = useState(false);
+            const [showMascots, setShowMascots] = useState(false);
             const [showAdminPanel, setShowAdminPanel] = useState(false);
             const [adminInitialTab, setAdminInitialTab] = useState('manage');
 
@@ -4394,6 +5046,7 @@ if (data.action === 'save_links') {
                         setShowChangelog(false);
                         setShowLinks(false);
                         setShowFeedback(false);
+                        setShowMascots(false);
                         setShowAdminPanel(false);
                         if (document.activeElement === searchInputRef.current) {
                             setSearchTerm("");
@@ -4528,6 +5181,17 @@ if (data.action === 'save_links') {
                                         </span>
                                     </button>
                                     <button onClick={() => setShowFeedback(true)} className="px-3.5 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-400 hover:bg-teal-50/80 dark:hover:bg-slate-800 rounded-lg transition-all flex items-center gap-1.5"><MessageSquare size={16} />意見回饋</button>
+                                    <button
+                                        onClick={() => setShowMascots(true)}
+                                        title={`查看可愛夥伴與角色圖鑑（共 ${PIXEL_MASCOTS.length} 位）`}
+                                        className={`px-3.5 py-2 text-sm font-medium rounded-lg transition-all flex items-center gap-1.5 ${showMascots ? 'text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-900/35' : 'text-slate-600 dark:text-slate-300 hover:text-amber-600 dark:hover:text-amber-400 hover:bg-amber-50/80 dark:hover:bg-slate-800'}`}
+                                    >
+                                        <Sparkles size={16} className="text-amber-500 dark:text-amber-400" />
+                                        <span>可愛夥伴</span>
+                                        <span className="hidden lg:inline-flex text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/70 leading-none">
+                                            {PIXEL_MASCOTS.length}
+                                        </span>
+                                    </button>
                                     <div className="w-px h-4 bg-slate-300 dark:bg-slate-700 mx-1.5"></div>
                                     <button 
                                         onClick={() => setIsDarkMode(!isDarkMode)} 
@@ -4626,6 +5290,13 @@ if (data.action === 'save_links') {
                                         </span>
                                     </button>
                                     <button onClick={() => {setShowFeedback(true); setIsMenuOpen(false)}} className="w-full text-left px-3.5 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-slate-800 rounded-xl flex items-center gap-2.5"><MessageSquare size={18} className="text-teal-600 dark:text-teal-400" />意見回饋</button>
+                                    <button onClick={() => {setShowMascots(true); setIsMenuOpen(false)}} className="w-full text-left px-3.5 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-amber-50/80 dark:hover:bg-slate-800 rounded-xl flex items-center gap-2.5">
+                                        <Sparkles size={18} className="text-amber-500 dark:text-amber-400" />
+                                        <span>可愛夥伴</span>
+                                        <span className="ml-auto text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/70">
+                                            圖鑑 {PIXEL_MASCOTS.length} 位
+                                        </span>
+                                    </button>
                                     <div className="my-1 border-t border-slate-100 dark:border-slate-800"></div>
                                     <button onClick={handleLogout} className="w-full text-left px-3.5 py-2.5 text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50/70 dark:hover:bg-slate-800 rounded-xl flex items-center gap-2.5"><LogOut size={18} />登出／切換權限</button>
                                 </div>
@@ -4826,6 +5497,11 @@ if (data.action === 'save_links') {
                             </form>
                         )}
                     </Modal>
+
+                    <MascotDexModal
+                        isOpen={showMascots}
+                        onClose={() => setShowMascots(false)}
+                    />
 
                     {/* 頂部置中搜尋區 (直達搜尋、首屏即見工具) */}
                     <section className="pt-[72px] sm:pt-[84px] pb-3 sm:pb-5 px-4 sm:px-6 lg:px-8 relative z-20">
